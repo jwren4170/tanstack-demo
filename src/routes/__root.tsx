@@ -2,11 +2,9 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import NotFound from "@/components/NotFound";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
-	notFoundComponent: NotFound,
 	head: () => ({
 		meta: [
 			{

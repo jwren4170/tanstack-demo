@@ -1,26 +1,26 @@
-import { createFileRoute, linkOptions } from "@tanstack/react-router";
-import Header from "@/components/Header";
+import { createFileRoute } from "@tanstack/react-router";
+import SkillCard from "#/components/SkillCard";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+	loader: () =>
+		skills.map((skill) => ({
+			skill,
+			level: Math.round(Math.random() * 4) + 1,
+		})),
+	component: Home,
+});
 
-const menuItems = linkOptions([
-	{ label: "Home", to: "/" },
-	{ label: "Services", to: "/services" },
-	{ label: "About", to: "/about" },
-]);
+const skills = ["React", "Vue", "Angular", "Svelte", "Solid"];
 
 function Home() {
+	const skillItems = Route.useLoaderData();
+
 	return (
-		<>
-			<Header menu_items={menuItems} />
-			<div className="p-8">
-				<h1 className="text-4xl font-bold text-indigo-600">
-					Welcome to TanStack Start
-				</h1>
-				<p className="mt-4 text-lg">
-					Edit <code>src/routes/index.tsx</code> to get started.
-				</p>
-			</div>
-		</>
+		<main className="p-8">
+			<h1 className="text-4xl font-bold text-indigo-600 mb-8">Skills</h1>
+			{skillItems.map(({ skill }) => (
+				<SkillCard key={skill} skill={skill} />
+			))}
+		</main>
 	);
 }
